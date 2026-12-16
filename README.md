@@ -1,4 +1,10 @@
-# Remlet
+<img src="https://raw.githubusercontent.com/Takaogahara/remlet/4c49e102941aad15bef37fc62a9fbac85fa265ea/icons/remlet.svg" width="200px" align="left" style="margin-right: 20px;">
+
+<p align="left"> 
+<br><br><br>
+<h1>Remlet</h1>
+<br><br><br>
+</p>
 
 Remlet is a small desktop stats companion for Deadlock on Ubuntu and Windows. It is written in Rust with Tauri v2 and talks to the community [Deadlock API](https://api.deadlock-api.com), so you do not need Python or Node.js installed to run it.
 
