@@ -23,7 +23,7 @@ Comment=Deadlock companion tracker — live match scouting, play-session telemet
 Exec=$BIN_PATH
 Icon=$ICON_PATH
 Terminal=false
-Categories=Game;Utility;
+Categories=Game;
 StartupNotify=false
 StartupWMClass=remlet
 EOF
