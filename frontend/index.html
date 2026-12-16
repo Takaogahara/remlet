@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remlet</title>
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="./remlet-dark.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img class="remlet-logo" src="./remlet-dark.svg" width="34" height="34" alt="" />
+        </div>
+        <div class="brand-title">Remlet</div>
+      </div>
+
+      <div id="sidebar-profile" class="profile-pill"></div>
+
+      <div class="nav-group">
+        <div class="nav-section-label">Tracking</div>
+        <nav class="nav-list">
+          <button class="nav-btn active" data-tab="session">
+            <span class="nav-btn-left">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Play Session</span>
+            </span>
+          </button>
+
+          <button class="nav-btn" data-tab="live">
+            <span class="nav-btn-left">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+              <span>Live Scout</span>
+            </span>
+            <span id="nav-live-dot" class="live-dot" title="Active match indicator"></span>
+          </button>
+
+          <button class="nav-btn" data-tab="improve">
+            <span class="nav-btn-left">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span>Improve & Ranks</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-section-label">Analytics</div>
+        <nav class="nav-list">
+          <button class="nav-btn" data-tab="meta">
+            <span class="nav-btn-left">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>Meta & Builds</span>
+            </span>
+          </button>
+
+          <button class="nav-btn" data-tab="compare">
+            <span class="nav-btn-left">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Compare & Duos</span>
+            </span>
+          </button>
+
+          <button class="nav-btn" data-tab="leaderboard">
+            <span class="nav-btn-left">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              <span>Leaderboards</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-btn" data-tab="settings" style="padding:7.5px 10px;">
+          <span class="nav-btn-left">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </span>
+        </button>
+
+        <div class="sidebar-actions">
+          <button id="open-overlay-btn" class="btn btn-sm" title="Open compact always-on-top Mini-HUD">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M13 13h5v5h-5z"/></svg>
+            <span>Mini-HUD</span>
+          </button>
+          <button id="toggle-theme-btn" class="btn btn-ghost btn-sm btn-icon" title="Switch to Light Mode" aria-label="Toggle Light/Dark Theme">
+            <svg id="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg id="theme-icon-moon" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+        <div id="sidebar-ingest" class="ingest-chip">
+          <span>Steam Ingest</span><strong>—</strong>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace-col">
+      <header class="command-bar">
+        <div class="cmd-crumb">
+          <span>Deadlock</span>
+          <span style="opacity:0.35;">/</span>
+          <strong id="cmd-view-label">Play Session</strong>
+        </div>
+        <div class="cmd-right">
+          <div class="cmd-match-box" title="Jump straight to any Match # post-match analysis or live scout">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#75829c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="cmd-match-input" class="mono" placeholder="Quick Match #..." />
+            <button id="cmd-match-live" class="btn btn-sm" style="padding:4px 8px;font-size:11px;">Live</button>
+            <button id="cmd-match-post" class="btn btn-sm btn-primary" style="padding:4px 8px;font-size:11px;">Analyze</button>
+          </div>
+          <div class="rank-popover-wrap">
+            <button id="cmd-rank-btn" class="cmd-live-chip" type="button" title="Hover for Deadlock rank progression (click for Improve & Ranks)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e6aa3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/></svg>
+              <span>Ranks</span>
+            </button>
+            <div id="cmd-rank-popover" class="rank-popover" role="tooltip"></div>
+          </div>
+          <button id="cmd-live-btn" class="cmd-live-chip" title="Open Live Match Scout">
+            <span id="cmd-live-dot" class="live-dot"></span>
+            <span id="cmd-live-text">Idle</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="view-root" class="main-area"></main>
+    </div>
+  </div>
+
+  <!-- Post-Match Deep Dive Slide-Over Drawer -->
+  <div id="match-drawer" class="drawer-backdrop hidden">
+    <div class="drawer-panel">
+      <div class="between" style="margin-bottom:14px;">
+        <span class="kpi-label">Post-Match Analysis & Coach</span>
+        <button id="drawer-close-btn" class="btn btn-sm">Close ✕</button>
+      </div>
+      <div id="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating Notification Toast -->
+  <div id="toast" class="toast-popup hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Rust / Cargo build outputs
+/target/
+**/*.rs.bk
+
+# Tauri auto-generated schemas
+/gen/
+
+# Local SQLite database & app data
+.deadlock_tracker/
+.remlet/
+*.db
+*.db-wal
+*.db-shm
+
+# Logs & temp files
+*.log
+*.tmp
+
+# Environment & secrets
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

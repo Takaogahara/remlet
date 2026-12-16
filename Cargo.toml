@@ -1,0 +1,34 @@
+[workspace]
+members = [".", "crates/deadlock-core"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[package]
+name = "remlet"
+version.workspace = true
+edition.workspace = true
+description = "Remlet — Lightweight cross-platform Deadlock companion tracker"
+
+[lib]
+name = "remlet_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+deadlock-core = { path = "crates/deadlock-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "io-util", "sync"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remlet Mini-HUD</title>
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="./remlet-dark.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="overlay-body">
+  <div class="overlay-wrap">
+    <div class="hud-header" data-tauri-drag-region style="cursor:grab;">
+      <div class="flex" data-tauri-drag-region>
+        <img class="remlet-logo" src="./remlet-dark.svg" width="18" height="18" alt="" data-tauri-drag-region />
+        <span id="hud-live-dot" class="live-dot"></span>
+        <strong id="hud-title" data-tauri-drag-region style="font-size:13px;">Remlet HUD</strong>
+      </div>
+      <div class="flex" style="gap:5px;">
+        <button id="hud-refresh" class="btn btn-sm btn-icon" title="Refresh">↻</button>
+        <button id="hud-main" class="btn btn-sm" title="Focus Dashboard">Dashboard</button>
+        <button id="hud-close" class="btn btn-sm btn-ghost btn-icon" title="Close HUD">✕</button>
+      </div>
+    </div>
+
+    <div id="hud-session" class="hud-card">
+      <div class="skeleton-card"><div class="skel" style="width:70%;"></div><div class="skel" style="width:45%;"></div></div>
+    </div>
+
+    <div id="hud-main-card" class="hud-card">
+      <div class="skeleton-card"><div class="skel" style="width:60%;"></div><div class="skel"></div><div class="skel"></div></div>
+    </div>
+
+    <div id="hud-focus" class="hud-card hidden"></div>
+  </div>
+
+  <script type="module" src="./overlay.js"></script>
+</body>
+</html>
