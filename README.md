@@ -1,50 +1,58 @@
 # Remlet
 
-A standalone, lightweight, cross-platform (**Ubuntu** & **Windows**) desktop stats companion for Valve's **Deadlock**, built with **Rust** and **Tauri v2**.
+Remlet is a small desktop stats companion for Deadlock on Ubuntu and Windows. It is written in Rust with Tauri v2 and talks to the community [Deadlock API](https://api.deadlock-api.com), so you do not need Python or Node.js installed to run it.
 
-Powered by the open community [Deadlock API](https://api.deadlock-api.com), Remlet helps you scout live lobbies, track play-session telemetry, benchmark your performance against rank brackets, study hero meta/builds, and review post-match breakdowns — with zero Python or Node.js required at runtime.
+Remlet helps you scout live lobbies, track play-session telemetry, benchmark your performance against rank brackets, study hero meta/builds, and review post-match breakdowns with zero Python or Node.js required at runtime.
 
----
+## What it does
 
-## Features
+- Scouts live matches using the Deadlock API, direct Valve SourceTV CDN fragments, or Deadlock's `-condebug` `console.log`. Shows both teams' ranks, hero win rates, KDA, souls/min, and the biggest threats in the lobby.
+- Reads the in-game `TAB` scoreboard from a pasted or captured screenshot using `Windows.Media.Ocr` on Windows 10/11 or `tesseract` on Linux.
+- Tracks your current play session (W/L, KDA, souls/min, damage, deaths per 10m, last hits/denies, and hero breakdown) with a one-click reset.
+- Compares your numbers against your current rank bracket and the next tier up so you can spot what is holding you back.
+- Pulls hero meta tier lists, item win-rate impact (WPA), matchups, lane synergies, and regional or hero leaderboards.
+- Lets you compare players head-to-head, check similar-rating peers, and look at recurring teammates or opponents.
+- Opens full 12-player post-match scoreboards with item builds, net worth graphs, and local match notes.
+- Includes an always-on-top Mini-HUD window for a second monitor and both dark and light themes.
+- Optionally reads Steam's local `appcache/httpcache` and sends anonymous replay salts (`match_id`, `cluster_id`, `metadata_salt`, `replay_salt`) to `deadlock-api.com` so your recent games get indexed sooner. You can switch this off in Settings.
 
-- **Live Match Scouting**: Detects active matches via Deadlock API, direct Valve SourceTV CDN fragments, or local `-condebug` `console.log` parsing, showing both teams' ranks, hero mastery, win rates, KDA, souls/min, and threat badges.
-- **Local Scoreboard OCR**: Paste or capture an in-game `TAB` scoreboard screenshot to extract live stats locally using built-in `Windows.Media.Ocr` (Windows 10/11) or `tesseract` (Linux/macOS).
-- **Play-Session Tracker**: Tracks your current session (W/L, KDA, souls/min, hero & objective damage, deaths/10m, last hits/denies, hero breakdown, and match feed) with one-click session resets.
-- **Improvement & Rank Benchmarks**: Compares your metrics against global percentiles for your current rank bracket and the next rank tier up, highlighting priority gaps and coaching tips.
-- **Meta & Builds**: Explore hero tier lists, win/pick rates, item win-rate impact (WPA), counters, and lane synergies by rank bracket.
-- **Compare & Duos**: Head-to-head player comparisons (overall or per-hero), similar-rating peer benchmarks, and recurring teammate/opponent stats.
-- **Leaderboards & Post-Match Deep Dive**: Regional/hero leaderboards plus 12-player match scoreboards, item builds, net-worth timelines, and personal match notes.
-- **Always-On-Top Mini-HUD & Adaptive Themes**: Native frameless overlay window for a second monitor plus Dark & Light UI themes with matching window icons.
-- **Optional Steam HTTP Cache Ingest**: Safely scans Steam's local `appcache/httpcache` in read-only mode to anonymously submit match replay salts (`match_id`, `cluster_id`, `metadata_salt`, `replay_salt`) to `deadlock-api.com` so your matches appear faster (toggleable in **Settings**).
+## Download and install from a release tag
 
----
+Pushing a version tag like `v0.1.0` triggers `.github/workflows/build.yml`, which builds packages for Ubuntu and Windows.
 
-## Privacy & Anti-Cheat Safety
+To grab a tagged build, open the [Releases](https://github.com/Takaogahara/remlet/releases) page and pick a version tag (or open the matching tag run under Actions and download the `remlet-windows` or `remlet-ubuntu` artifact zip).
 
-- **100% VAC-Safe & Read-Only**: Remlet never reads game memory, injects DLLs, hooks processes, or modifies Deadlock/Steam files.
-- **Local-First Storage**: Settings, bookmarks, match notes, and API caches are stored locally in an embedded SQLite database (`tracker.db`, owner-only `0600` permissions on Unix).
-- **Hardened WebView & Network Layer**: Enforces a strict Content Security Policy (CSP), same-host HTTP redirects, Valve CDN allowlisting for SourceTV URLs, bounded decompression/response sizes, and anonymous salt uploads with no username/account ID attached.
+### Windows
 
----
+Run either the `.msi` or NSIS `.exe` installer if you want Start Menu integration, or just download `remlet.exe` and double-click it directly.
 
-## Architecture
+### Ubuntu / Linux
 
-```text
-.
-├── crates/deadlock-core/   # Native Rust core (API client, SQLite, analytics, SourceTV, OCR, local log & Steam cache scanner)
-├── src/                    # Tauri v2 desktop entrypoint, IPC commands, and Mini-HUD window management
-├── frontend/               # Static HTML/CSS/JS UI bundled directly into the binary
-├── capabilities/           # Minimal Tauri v2 window permissions
-├── icons/                  # Cross-platform app & theme icons
-├── scripts/                # Build and Ubuntu desktop launcher scripts
-├── tauri.conf.json         # Tauri v2 configuration & CSP
-└── Cargo.toml              # Rust workspace & release profile
+Install the `.deb` package:
+
+```bash
+sudo apt install ./remlet_*.deb
 ```
 
----
+Or run the AppImage / standalone binary directly:
 
-## Building & Running
+```bash
+chmod +x remlet_*.AppImage
+./remlet_*.AppImage
+```
+
+```bash
+chmod +x remlet
+./remlet
+```
+
+## Privacy and anti-cheat
+
+Remlet only ever reads files and public APIs. It never reads game memory, injects DLLs, hooks processes, or touches Deadlock or Steam game files.
+
+Everything local (settings, bookmarks, match notes, and cached API responses) sits in an SQLite database (`tracker.db`, created with `0600` permissions on Linux). The UI runs under a strict Content Security Policy, HTTP requests only follow same-host redirects, and SourceTV lookups are locked to Valve CDN domains. Replay salt uploads do not include any username or Steam account ID.
+
+## Building from source
 
 ### Ubuntu / Linux
 
@@ -52,44 +60,34 @@ Powered by the open community [Deadlock API](https://api.deadlock-api.com), Reml
 ./scripts/build.sh
 ```
 
-Installs required WebKitGTK/GTK/DBus dev libraries via `sudo apt-get` if missing, runs tests, and builds `target/release/remlet`.
+The script installs the WebKitGTK, GTK, and DBus dev libraries via `sudo apt-get` if they are missing, runs the tests, and outputs `target/release/remlet`.
 
-Optional — install an Ubuntu Applications menu / dock shortcut:
+To add a launcher to your Ubuntu Applications menu or dock:
 
 ```bash
 ./scripts/install-ubuntu-desktop.sh
 ```
 
-*(Optional for local Linux scoreboard OCR: `sudo apt install tesseract-ocr`)*
+If you want local scoreboard OCR on Linux, install Tesseract with `sudo apt install tesseract-ocr`.
 
 ### Windows
 
-Install [Rust](https://rustup.rs/) and Visual Studio C++ Build Tools, then run:
+Install [Rust](https://rustup.rs/) and the Visual Studio C++ Build Tools, then run:
 
 ```powershell
 scripts\build.bat
 ```
 
-Builds `target\release\remlet.exe` (windowed, no console popup). For `.msi` / NSIS `.exe` installers, install `tauri-cli` (`cargo install tauri-cli --version "^2" --locked`) and run `cargo tauri build`.
+This produces `target\release\remlet.exe` as a windowed app without a console popup. If you want local `.msi` or NSIS `.exe` installers too, install `tauri-cli` (`cargo install tauri-cli --version "^2" --locked`) and run `cargo tauri build`.
 
-### Automated Installers (GitHub Actions)
-
-Trigger [`.github/workflows/build.yml`](.github/workflows/build.yml) manually (`workflow_dispatch`) or push a version tag (e.g. `v0.1.0`) to build Ubuntu (`.deb`, `.AppImage`) and Windows (`.exe`, `.msi`) installers automatically.
-
----
-
-## Development & Tests
+## Tests
 
 ```bash
 cargo test --workspace
 ```
 
----
+## Disclaimer and license
 
-## Disclaimer
+Remlet is an unofficial community project and is not affiliated with Valve. Deadlock and Steam are trademarks of Valve Corporation.
 
-Remlet is an unofficial community project and is not affiliated with, endorsed by, or sponsored by Valve Corporation. Deadlock and Steam are trademarks of Valve Corporation.
-
-## License
-
-[MIT](LICENSE)
+Released under the [MIT](LICENSE) license.
